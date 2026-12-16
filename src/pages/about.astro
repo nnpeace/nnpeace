@@ -1,4 +1,5 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 const pageTitle = "About Me";
 
 const identity = {
@@ -8,24 +9,34 @@ const identity = {
   hobbies: ["photography", "birdwatching", "baseball"],
 };
 
-const skills = ["HTML", "CSS", "JavaScript", "React", "Astro", "Writing Docs"];
+const skills = ["HTML", "CSS", "JavaScript", "React", "Astro", "Writing Docs", "Nintendo Switch2"];
 
 const happy = false;
 const finished = false;
-const goal = 4;
+const goal = 3;
+
+const skillColor = "brown";
+const fontWeight ="lighter";
+const textCase ="uppercase";
 ---
 
-<html lang="en">
+<BaseLayout pageTitle={pageTitle}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <title>{pageTitle}</title>
   </head>
   <body>
-    <a href="/">Home</a>
-    <a href="/about/">About</a>
-    <a href="/blog/">Blog</a>
-    <h1>{pageTitle}</h1>
+    <style is:global define:vars={{ skillColor, fontWeight, textCase }}>       
+     h1 {
+            color: var(--skillColor);
+        }
+        .skill {
+        color: var(--skillColor);
+        font-weight: var(--fontWeight);
+        text-transform: var(--textCase);
+        }
+    </style>
     <h2>... and my new Astro site!</h2>
 
     <p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
@@ -44,7 +55,7 @@ const goal = 4;
 </ul>
 <p>My skills are:</p>
 <ul>
-  {skills.map((skill) => <li>{skill}</li>)}
+  {skills.map((skill) => <li class="skill">{skill}</li>)}
 </ul>
 </body>
-</html>
+</BaseLayout>	
